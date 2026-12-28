@@ -15,7 +15,10 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* ARTICLE PAGE */
+
+        /* =====================================
+           ARTICLE PAGE
+        ===================================== */
 
         .article-page {
             padding: 3.5rem 0 6rem;
@@ -27,14 +30,16 @@
             margin: 0 auto;
         }
 
-        /* NAVIGATION FIX */
+
+        /* =====================================
+           NAVIGATION
+        ===================================== */
 
         body > header {
-            position: relative !important;
-            top: auto !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 999;
         }
-
-        /* BACK LINK */
 
         .article-back {
             display: inline-flex;
@@ -51,9 +56,36 @@
             color: var(--brass);
         }
 
-        /* ARTICLE HEADER */
+
+        /* =====================================
+           READING PROGRESS
+        ===================================== */
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            z-index: 1001;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .reading-progress span {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: var(--brass);
+        }
+
+
+        /* =====================================
+           ARTICLE HEADER
+        ===================================== */
 
         .article-header {
+            position: static;
             margin-bottom: 2.8rem;
         }
 
@@ -104,27 +136,10 @@
             margin: 2rem 0 3rem;
         }
 
-        /* READING PROGRESS */
 
-        .reading-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            z-index: 1000;
-            background: transparent;
-        }
-
-        .reading-progress span {
-            display: block;
-            height: 100%;
-            width: 0%;
-            background: var(--brass);
-            transition: width .08s linear;
-        }
-
-        /* ARTICLE BODY */
+        /* =====================================
+           ARTICLE CONTENT
+        ===================================== */
 
         .article-content {
             font-size: 1.03rem;
@@ -140,7 +155,6 @@
             font-size: 1.17rem;
             line-height: 1.95;
             color: var(--ink);
-            font-weight: 450;
             margin-bottom: 2.2rem;
         }
 
@@ -149,7 +163,10 @@
             font-weight: 700;
         }
 
-        /* SECTION HEADINGS */
+
+        /* =====================================
+           SECTION HEADINGS
+        ===================================== */
 
         .article-content h2 {
             font-size: 1.4rem;
@@ -161,13 +178,10 @@
             border-left: 2px solid var(--brass);
         }
 
-        /* EMPHASIS */
 
-        .article-content p strong {
-            font-weight: 700;
-        }
-
-        /* CLOSING QUOTE */
+        /* =====================================
+           CLOSING QUOTE
+        ===================================== */
 
         .article-closing {
             margin-top: 3.8rem;
@@ -192,7 +206,10 @@
             margin-bottom: .6rem;
         }
 
-        /* ARTICLE TAGS */
+
+        /* =====================================
+           ARTICLE TAGS
+        ===================================== */
 
         .article-tags {
             display: flex;
@@ -215,7 +232,10 @@
             color: var(--brass);
         }
 
-        /* ARTICLE NAVIGATION */
+
+        /* =====================================
+           ARTICLE NAVIGATION
+        ===================================== */
 
         .article-footer-nav {
             display: flex;
@@ -238,22 +258,22 @@
             color: var(--brass);
         }
 
-        /* FOOTER */
 
-        footer {
-            margin-top: 0;
-        }
-
-        /* MOBILE */
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
 
         @media (max-width: 850px) {
+
             .article-container {
                 padding-left: 1.5rem;
                 padding-right: 1.5rem;
             }
+
         }
 
         @media (max-width: 650px) {
+
             .article-page {
                 padding: 2.5rem 0 4rem;
             }
@@ -294,6 +314,7 @@
                 align-items: flex-start;
                 gap: 1.3rem;
             }
+
         }
 
     </style>
@@ -306,9 +327,11 @@
         <span id="progress-bar"></span>
     </div>
 
+
     <!-- NAVIGATION -->
     <header>
         <nav class="wrap">
+
             <a class="mark" href="index.html">RZ<span>.</span></a>
 
             <div class="nav-links">
@@ -322,8 +345,10 @@
                 <a href="blog.html">Blog</a>
                 <a href="contact.html">Contact</a>
             </div>
+
         </nav>
     </header>
+
 
     <!-- ARTICLE -->
     <main class="article-page">
@@ -333,6 +358,7 @@
             <a href="blog.html" class="article-back">
                 ← Back to all articles
             </a>
+
 
             <!-- ARTICLE HEADER -->
             <header class="article-header">
@@ -361,7 +387,9 @@
 
             </header>
 
+
             <hr class="article-divider">
+
 
             <!-- ARTICLE CONTENT -->
             <article class="article-content">
@@ -395,6 +423,8 @@
                     you is telling you to rush.
                 </p>
 
+
+                <!-- SECTION 1 -->
                 <h2>The Mechanics of a Crisis</h2>
 
                 <p>
@@ -428,6 +458,8 @@
                     next shot guarantees failure.
                 </p>
 
+
+                <!-- SECTION 2 -->
                 <h2>Translating the Range to the Real World</h2>
 
                 <p>
@@ -446,6 +478,8 @@
                     They see the disaster.
                 </p>
 
+
+                <!-- SECTION 3 -->
                 <h2>The Quiet Reset</h2>
 
                 <p>
@@ -466,54 +500,73 @@
                     within it.
                 </p>
 
+
                 <!-- CLOSING QUOTE -->
                 <div class="article-closing">
+
                     <span class="quote-mark">“</span>
+
                     <p>
                         <strong>
                             The goal isn't to make the pressure disappear.
                             The goal is to learn how to operate flawlessly within it.
                         </strong>
                     </p>
+
                 </div>
 
             </article>
 
+
             <!-- ARTICLE TAGS -->
             <div class="article-tags">
+
                 <span class="article-tag">Rifle Shooting</span>
                 <span class="article-tag">Problem-Solving</span>
                 <span class="article-tag">Precision</span>
                 <span class="article-tag">Resilience</span>
                 <span class="article-tag">Technology</span>
+
             </div>
+
 
             <!-- ARTICLE NAVIGATION -->
             <div class="article-footer-nav">
-                <a href="blog.html">← Back to the blog</a>
+
+                <a href="blog.html">
+                    ← Back to the blog
+                </a>
 
                 <a href="next-shot.html">
                     Read: The Next Shot →
                 </a>
+
             </div>
 
         </div>
+
     </main>
+
 
     <!-- FOOTER -->
     <footer>
+
         <div class="wrap">
             <p>
                 © 2026 Rubaika Zaidi. Built with curiosity and purpose.
             </p>
         </div>
+
     </footer>
+
 
     <!-- READING PROGRESS SCRIPT -->
     <script>
+
         const progressBar = document.getElementById("progress-bar");
 
-        window.addEventListener("scroll", () => {
+        function updateProgress() {
+
             const scrollable =
                 document.documentElement.scrollHeight - window.innerHeight;
 
@@ -521,8 +574,17 @@
                 ? (window.scrollY / scrollable) * 100
                 : 0;
 
-            progressBar.style.width = progress + "%";
+            progressBar.style.width =
+                Math.min(100, Math.max(0, progress)) + "%";
+
+        }
+
+        window.addEventListener("scroll", updateProgress, {
+            passive: true
         });
+
+        updateProgress();
+
     </script>
 
 </body>

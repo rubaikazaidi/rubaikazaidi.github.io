@@ -3,434 +3,577 @@
 <html lang="en">
 
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>The Pursuit of Aiming Inwards | Rubaika Zaidi</title>
+    <title>The Pursuit of Aiming Inwards | Rubaika Zaidi</title>
 
-<meta name="description" content="Reflections on 50m competitive rifle shooting, accuracy, precision, resilience and the pursuit of mastering the mind.">
+    <meta name="description" content="Reflections on 50m competitive rifle shooting, accuracy, precision, resilience and the pursuit of mastering the mind.">
 
-<meta name="robots" content="noindex, follow">
+    <meta name="author" content="Rubaika Zaidi">
+    <meta name="robots" content="noindex, follow">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
-<style>
+    <style>
+        /* ============================
+           READING PROGRESS
+        ============================ */
 
-/* ARTICLE PAGE */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            z-index: 1001;
+            background: transparent;
+        }
 
-.article-hero {
-    background: var(--hero);
-    color: var(--hero-ink);
-    padding: 5rem 0 5.5rem;
-    position: relative;
-    overflow: hidden;
-    border-bottom: 0;
-}
+        #progress-bar {
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: var(--brass);
+            transition: width .08s linear;
+        }
 
-.article-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-radial-gradient(
-        circle at 85% 50%,
-        transparent 0 75px,
-        rgba(224,165,63,.13) 76px 77px
-    );
-    pointer-events: none;
-}
+        /* ============================
+           NAVIGATION
+        ============================ */
 
-.article-hero .wrap {
-    position: relative;
-}
+        body > header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 999;
+        }
 
-.article-category {
-    color: var(--brass);
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-}
+        /* ============================
+           ARTICLE HERO
+        ============================ */
 
-.article-hero h1 {
-    font-size: clamp(2.8rem, 7vw, 5.5rem);
-    line-height: 1.05;
-    max-width: 900px;
-    letter-spacing: -.045em;
-}
+        .article-hero {
+            background: var(--hero);
+            color: var(--hero-ink);
+            padding: 4.5rem 0 4.8rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 0;
+        }
 
-.article-hero h1 span {
-    color: var(--brass);
-    font-style: italic;
-}
+        .article-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-radial-gradient(
+                circle at 85% 50%,
+                transparent 0 75px,
+                rgba(224,165,63,.13) 76px 77px
+            );
+            pointer-events: none;
+        }
 
-.article-subtitle {
-    color: var(--hero-muted);
-    font-size: 1.15rem;
-    max-width: 620px;
-    line-height: 1.8;
-    margin-top: 1.8rem;
-}
+        .article-hero .wrap {
+            position: relative;
+        }
 
-.article-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(234,242,239,.2);
-    color: var(--hero-muted);
-    font-size: .85rem;
-}
+        .article-category {
+            color: var(--brass);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
 
-.article-meta span:first-child {
-    color: var(--brass);
-}
+        .article-hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            line-height: 1.06;
+            max-width: 850px;
+            letter-spacing: -.045em;
+            margin: 0;
+        }
 
+        .article-hero h1 span {
+            color: var(--brass);
+            font-style: italic;
+        }
 
-/* ARTICLE BODY */
+        .article-subtitle {
+            color: var(--hero-muted);
+            font-size: 1.1rem;
+            max-width: 620px;
+            line-height: 1.8;
+            margin-top: 1.7rem;
+        }
 
-.article-container {
-    padding: 4rem 0 6rem;
-}
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 2.3rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid rgba(234,242,239,.2);
+            color: var(--hero-muted);
+            font-size: .8rem;
+            letter-spacing: .04em;
+        }
 
-.back-link {
-    display: inline-block;
-    color: var(--accent);
-    text-decoration: none;
-    font-size: .9rem;
-    font-weight: 600;
-    margin-bottom: 3rem;
-}
+        .article-meta span:first-child {
+            color: var(--brass);
+        }
 
-.back-link:hover {
-    text-decoration: underline;
-}
+        /* ============================
+           ARTICLE BODY
+        ============================ */
 
-.article-content {
-    max-width: 760px;
-    margin: 0 auto;
-}
+        .article-container {
+            padding: 3.5rem 0 6rem;
+        }
 
-.article-content p {
-    font-size: 1.1rem;
-    line-height: 1.95;
-    color: var(--ink);
-    margin-bottom: 1.8rem;
-}
+        .article-content {
+            max-width: 760px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--ink);
+        }
 
-.article-content .article-lead {
-    font-size: 1.25rem;
-    line-height: 1.85;
-    font-weight: 500;
-}
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .88rem;
+            margin-bottom: 3rem;
+            transition: color .2s ease;
+        }
 
-.article-content h2 {
-    font-size: 1.8rem;
-    margin: 3rem 0 1.5rem;
-}
+        .back-link:hover {
+            color: var(--brass);
+        }
 
-.article-content h3 {
-    font-size: 1.3rem;
-    margin: 2rem 0 1rem;
-}
+        .article-content p {
+            margin: 0 0 1.7rem;
+        }
 
-.article-content strong {
-    color: var(--accent);
-}
+        .article-content .article-lead {
+            font-size: 1.2rem;
+            line-height: 1.85;
+            font-weight: 500;
+            color: var(--ink);
+        }
 
-.article-divider {
-    width: 65px;
-    height: 3px;
-    background: var(--brass);
-    margin: 3rem 0;
-}
+        .article-content h2 {
+            font-size: 1.8rem;
+            line-height: 1.3;
+            margin: 3rem 0 1.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--brass);
+            color: var(--ink);
+        }
 
-.article-quote {
-    border-left: 3px solid var(--brass);
-    padding: 1rem 1.5rem;
-    margin: 2.5rem 0;
-    background: var(--surface);
-    font-size: 1.2rem;
-    line-height: 1.7;
-    font-style: italic;
-    color: var(--ink);
-}
+        .article-content h3 {
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem;
+            color: var(--ink);
+        }
 
-.article-thanks {
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
-}
+        .article-content strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
 
-.article-footer {
-    margin-top: 4rem;
-    padding: 2rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-}
+        .article-divider {
+            width: 65px;
+            height: 3px;
+            background: var(--brass);
+            border: none;
+            margin: 2.8rem 0;
+        }
 
-.article-footer p {
-    color: var(--muted);
-    margin: .5rem 0 0;
-    font-size: .95rem;
-}
+        /* ============================
+           ARTICLE QUOTE
+        ============================ */
 
+        .article-quote {
+            border-left: 3px solid var(--brass);
+            padding: 1.5rem 1.7rem;
+            margin: 2.8rem 0;
+            background: var(--surface);
+            border-radius: 0 10px 10px 0;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: var(--ink);
+        }
 
-/* RESPONSIVE */
+        /* ============================
+           CLOSING SECTION
+        ============================ */
 
-@media (max-width: 600px) {
+        .article-thanks {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+        }
 
-    .article-hero {
-        padding: 3.5rem 0 4rem;
-    }
+        /* ============================
+           ARTICLE FOOTER
+        ============================ */
 
-    .article-meta {
-        gap: .8rem;
-        flex-direction: column;
-    }
+        .article-footer {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
 
-    .article-container {
-        padding: 3rem 0 4rem;
-    }
+        .article-footer p {
+            color: var(--muted);
+            margin: .5rem 0 0;
+            font-size: .95rem;
+        }
 
-    .article-content p {
-        font-size: 1.03rem;
-    }
+        /* ============================
+           ARTICLE TAGS
+        ============================ */
 
-    .article-content .article-lead {
-        font-size: 1.12rem;
-    }
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 2rem;
+        }
 
-}
+        .article-tag {
+            padding: 7px 13px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            color: var(--muted);
+            font-size: .76rem;
+            transition: border-color .2s ease, color .2s ease;
+        }
 
-</style>
+        .article-tag:hover {
+            border-color: var(--brass);
+            color: var(--brass);
+        }
+
+        /* ============================
+           ARTICLE NAVIGATION
+        ============================ */
+
+        .article-footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .article-footer-nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: .9rem;
+            transition: color .2s ease;
+        }
+
+        .article-footer-nav a:hover {
+            color: var(--brass);
+        }
+
+        /* ============================
+           RESPONSIVE DESIGN
+        ============================ */
+
+        @media (max-width: 850px) {
+            .article-content {
+                width: calc(100% - 3rem);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .article-hero {
+                padding: 3.5rem 0 3.8rem;
+            }
+
+            .article-hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .article-subtitle {
+                font-size: 1rem;
+            }
+
+            .article-meta {
+                gap: .8rem;
+                flex-direction: column;
+            }
+
+            .article-container {
+                padding: 2.5rem 0 4rem;
+            }
+
+            .back-link {
+                margin-bottom: 2.2rem;
+            }
+
+            .article-content {
+                font-size: 1rem;
+                line-height: 1.9;
+            }
+
+            .article-content p {
+                font-size: 1rem;
+            }
+
+            .article-content .article-lead {
+                font-size: 1.1rem;
+            }
+
+            .article-content h2 {
+                font-size: 1.55rem;
+            }
+
+            .article-quote {
+                font-size: 1.05rem;
+                padding: 1.3rem;
+            }
+
+            .article-footer-nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
-
 
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
-
-
-<!-- NAVIGATION -->
-
-<header>
-    <div class="wrap">
-
-        <a class="mark" href="index.html">
-            Rubaika Zaidi
-        </a>
-
-        <nav aria-label="Main">
-            <a href="about.html">About</a>
-            <a href="rifle-shooting.html">Rifle Shooting</a>
-            <a href="projects.html">Projects</a>
-            <a href="certificates.html">Certificates</a>
-            <a href="initiatives.html">Initiatives</a>
-            <a href="internships.html">Internships</a>
-            <a href="contact.html">Contact</a>
-            <a href="blog.html" aria-current="page">Blog</a>
-        </nav>
-
-    </div>
-</header>
-
-
-<main id="main">
-
-
-<!-- ARTICLE HEADER -->
-
-<section class="article-hero">
-
-    <div class="wrap">
-
-        <p class="article-category">
-            SPORT / 50M RIFLE SHOOTING
-        </p>
-
-        <h1>
-            The Pursuit of<br>
-            <span>Aiming Inwards.</span>
-        </h1>
-
-        <p class="article-subtitle">
-            On accuracy, precision, resilience, and discovering
-            that the greatest competition in rifle shooting
-            is often with yourself.
-        </p>
-
-        <div class="article-meta">
-            <span>PERSONAL REFLECTIONS</span>
-            <span>50M FIREARM RIFLE</span>
-            <span>4 MIN READ</span>
-        </div>
-
+    <!-- READING PROGRESS -->
+    <div class="reading-progress">
+        <span id="progress-bar"></span>
     </div>
 
-</section>
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="wrap">
+            <a class="mark" href="index.html">RZ<span>.</span></a>
 
-
-<!-- ARTICLE CONTENT -->
-
-<section class="article-container">
-
-    <div class="wrap">
-
-        <a class="back-link" href="blog.html">
-            ← Back to all writings
-        </a>
-
-
-        <article class="article-content">
-
-            <p class="article-lead">
-                For the past two years, I've balanced my high
-                school academics with competitive rifle shooting.
-                What began on the 10M air rifle range has expanded
-                to the 50M event over the last six months.
-                Recently, I crossed a major milestone by winning
-                at the zonal championships.
-            </p>
-
-
-            <p>
-                In this sport, your biggest competitor is yourself.
-                Unlike many other sports, rifle shooting demands
-                that you outperform your own nerves. Every time
-                you peer through the rifle sight and your eyes
-                locate the black bullseye, your body stance is
-                as motionless as it can be.
-            </p>
-
-            <p>
-                It is at this point that you need to go further:
-                immobilise your thoughts, regulate your breath,
-                and shut out your perception of the outside world.
-                The slightest movement of the barrel can result
-                in missing the target entirely.
-            </p>
-
-
-            <div class="article-divider"></div>
-
-
-            <p>
-                As I reached the milestone of making the podium
-                at the West Zone Shooting Championship, I
-                increasingly realised that the real battle is
-                with your own mind.
-            </p>
-
-            <p>
-                A rifle shooter is trained to chase accuracy.
-                Hitting the bullseye requires absolute clarity:
-                filtering out external chaos and aligning every
-                breath and movement towards a singular goal.
-            </p>
-
-            <p>
-                But hitting the 10-ring once is not enough.
-                You need to do it consistently, with precision,
-                shot after shot, across 60 shots. That means
-                developing muscle memory, trusting your training,
-                and executing the same process every time.
-                It is the discipline of turning a moment of
-                success into a consistent standard.
-            </p>
-
-
-            <h2>Accuracy. Precision. Resilience.</h2>
-
-            <p>
-                And finally, comes resilience: the ability to
-                regain composure even after dropping a point.
-                Competitive rifle shooting has taught me to
-                compartmentalise a setback, take a breath,
-                reset, and focus completely on the next shot
-                rather than allowing one mistake to dictate
-                what comes next.
-            </p>
-
-            <p>
-                I have experienced this personally in two of
-                my competitions. Learning to move beyond a
-                disappointing shot and return to the process
-                has been one of the most valuable lessons
-                the sport has taught me.
-            </p>
-
-
-            <div class="article-quote">
-                The real challenge isn't simply hitting the
-                bullseye. It's learning to regain your focus,
-                trust your process, and do it all over again.
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="rifle-shooting.html">Shooting</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="initiatives.html">Initiatives</a>
+                <a href="internships.html">Experience</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
             </div>
+        </nav>
+    </header>
 
+    <main id="main">
 
-            <p>
-                The medals are treasured rewards, but the
-                lessons that target shooting has taught me
-                are truly priceless.
-            </p>
+        <!-- ARTICLE HEADER -->
+        <section class="article-hero">
 
-
-            <p class="article-thanks">
-                I feel humbled and truly grateful to my coaches
-                at Lakshya Shooting Club, my school, Avalon
-                Heights International School, and my family
-                for their constant encouragement, support,
-                and guidance throughout this journey.
-            </p>
-
-
-           <!-- <div class="article-footer">
+            <div class="wrap">
 
                 <p class="article-category">
-                    THANK YOU FOR READING
+                    Sport & 50m Rifle Shooting
                 </p>
 
-                <h3>
-                    Until the next shot.
-                </h3>
+                <h1>
+                    The Pursuit of<br>
+                    <span>Aiming Inwards.</span>
+                </h1>
 
-                <p>
-                    More thoughts, experiences and reflections
-                    from my journey in technology, science,
-                    sport and beyond.
+                <p class="article-subtitle">
+                    On accuracy, precision, resilience, and discovering
+                    that the greatest competition in rifle shooting
+                    is often with yourself.
                 </p>
 
-                <a class="btn solid" href="blog.html">
-                    Explore more writings
+                <div class="article-meta">
+                    <span>Personal Reflections</span>
+                    <span>50m Rifle Shooting</span>
+                    <span>4 min read</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ARTICLE CONTENT -->
+        <section class="article-container">
+
+            <div class="wrap">
+
+                <a class="back-link" href="blog.html">
+                    ← Back to all articles
                 </a>
 
-            </div>-->
+                <article class="article-content">
 
+                    <p class="article-lead">
+                        For the past two years, I've balanced my high
+                        school academics with competitive rifle shooting.
+                        What began on the 10M air rifle range has expanded
+                        to the 50M event over the last six months.
+                        Recently, I crossed a major milestone by winning
+                        at the zonal championships.
+                    </p>
 
-        </article>
+                    <p>
+                        In this sport, your biggest competitor is yourself.
+                        Unlike many other sports, rifle shooting demands
+                        that you outperform your own nerves. Every time
+                        you peer through the rifle sight and your eyes
+                        locate the black bullseye, your body stance is
+                        as motionless as it can be.
+                    </p>
 
-    </div>
+                    <p>
+                        It is at this point that you need to go further:
+                        immobilise your thoughts, regulate your breath,
+                        and shut out your perception of the outside world.
+                        The slightest movement of the barrel can result
+                        in missing the target entirely.
+                    </p>
 
-</section>
+                    <hr class="article-divider">
 
+                    <p>
+                        As I reached the milestone of making the podium
+                        at the West Zone Shooting Championship, I
+                        increasingly realised that the real battle is
+                        with your own mind.
+                    </p>
 
-</main>
+                    <p>
+                        A rifle shooter is trained to chase accuracy.
+                        Hitting the bullseye requires absolute clarity:
+                        filtering out external chaos and aligning every
+                        breath and movement towards a singular goal.
+                    </p>
 
+                    <p>
+                        But hitting the 10-ring once is not enough.
+                        You need to do it consistently, with precision,
+                        shot after shot, across 60 shots. That means
+                        developing muscle memory, trusting your training,
+                        and executing the same process every time.
+                        It is the discipline of turning a moment of
+                        success into a consistent standard.
+                    </p>
 
-<!-- FOOTER -->
+                    <h2>Accuracy. Precision. Resilience.</h2>
 
-<footer>
-    <div class="wrap">
-        © 2026 Rubaika Zaidi. Maharashtra, India.
-    </div>
-</footer>
+                    <p>
+                        And finally, comes resilience: the ability to
+                        regain composure even after dropping a point.
+                        Competitive rifle shooting has taught me to
+                        compartmentalise a setback, take a breath,
+                        reset, and focus completely on the next shot
+                        rather than allowing one mistake to dictate
+                        what comes next.
+                    </p>
 
+                    <p>
+                        I have experienced this personally in two of
+                        my competitions. Learning to move beyond a
+                        disappointing shot and return to the process
+                        has been one of the most valuable lessons
+                        the sport has taught me.
+                    </p>
+
+                    <div class="article-quote">
+                        The real challenge isn't simply hitting the
+                        bullseye. It's learning to regain your focus,
+                        trust your process, and do it all over again.
+                    </div>
+
+                    <p>
+                        The medals are treasured rewards, but the
+                        lessons that target shooting has taught me
+                        are truly priceless.
+                    </p>
+
+                    <p class="article-thanks">
+                        I feel humbled and truly grateful to my coaches
+                        at Lakshya Shooting Club, my school, Avalon
+                        Heights International School, and my family
+                        for their constant encouragement, support,
+                        and guidance throughout this journey.
+                    </p>
+
+                </article>
+
+                <!-- ARTICLE TAGS -->
+                <div class="article-tags">
+                    <span class="article-tag">Rifle Shooting</span>
+                    <span class="article-tag">50m Rifle</span>
+                    <span class="article-tag">Accuracy</span>
+                    <span class="article-tag">Precision</span>
+                    <span class="article-tag">Resilience</span>
+                    <span class="article-tag">Personal Growth</span>
+                </div>
+
+                <!-- ARTICLE NAVIGATION -->
+                <div class="article-footer-nav">
+                    <a href="blog.html">← Back to the blog</a>
+                    <a href="the-next-shot.html">
+                        Read: The Next Shot →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrap">
+            <p>
+                © 2026 Rubaika Zaidi. Built with curiosity and purpose.
+            </p>
+        </div>
+    </footer>
+
+    <!-- READING PROGRESS SCRIPT -->
+    <script>
+        const progressBar = document.getElementById("progress-bar");
+
+        function updateReadingProgress() {
+            const scrollableHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            const progress = scrollableHeight > 0
+                ? (window.scrollY / scrollableHeight) * 100
+                : 0;
+
+            progressBar.style.width = `${Math.min(progress, 100)}%`;
+        }
+
+        window.addEventListener("scroll", updateReadingProgress);
+        window.addEventListener("resize", updateReadingProgress);
+
+        updateReadingProgress();
+    </script>
 
 </body>
 </html>

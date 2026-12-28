@@ -15,14 +15,48 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* BLOG ARTICLE PAGE */
+        /* ============================
+           READING PROGRESS
+        ============================ */
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            z-index: 1001;
+            background: transparent;
+        }
+
+        #progress-bar {
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: var(--brass);
+            transition: width .08s linear;
+        }
+
+        /* ============================
+           NAVIGATION
+        ============================ */
+
+        body > header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 999;
+        }
+
+        /* ============================
+           BLOG ARTICLE PAGE
+        ============================ */
 
         .article-page {
-            padding: 4rem 0 6rem;
+            padding: 3.5rem 0 6rem;
         }
 
         .article-container {
-            max-width: 820px;
+            max-width: 780px;
             margin: 0 auto;
         }
 
@@ -42,6 +76,7 @@
         }
 
         .article-header {
+            position: static;
             margin-bottom: 2.5rem;
         }
 
@@ -55,7 +90,7 @@
         }
 
         .article-title {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
             line-height: 1.08;
             letter-spacing: -.045em;
             color: var(--ink);
@@ -90,11 +125,13 @@
             margin: 2rem 0 2.8rem;
         }
 
-        /* ARTICLE BODY */
+        /* ============================
+           ARTICLE BODY
+        ============================ */
 
         .article-content {
             font-size: 1.05rem;
-            line-height: 1.95;
+            line-height: 2;
             color: var(--ink);
         }
 
@@ -106,6 +143,7 @@
             font-size: 1.2rem;
             line-height: 1.8;
             color: var(--ink);
+            font-weight: 500;
         }
 
         .article-content strong {
@@ -113,11 +151,13 @@
             font-weight: 700;
         }
 
-        /* CLOSING QUOTE */
+        /* ============================
+           CLOSING QUOTE
+        ============================ */
 
         .article-closing {
             margin-top: 3rem;
-            padding: 1.8rem 1.6rem;
+            padding: 1.8rem 1.7rem;
             border-left: 3px solid var(--brass);
             background: var(--surface);
             border-radius: 0 10px 10px 0;
@@ -129,7 +169,9 @@
             margin: 0;
         }
 
-        /* ARTICLE TAGS */
+        /* ============================
+           ARTICLE TAGS
+        ============================ */
 
         .article-tags {
             display: flex;
@@ -144,9 +186,17 @@
             border-radius: 30px;
             color: var(--muted);
             font-size: .76rem;
+            transition: border-color .2s ease, color .2s ease;
         }
 
-        /* ARTICLE NAVIGATION */
+        .article-tag:hover {
+            border-color: var(--brass);
+            color: var(--brass);
+        }
+
+        /* ============================
+           ARTICLE NAVIGATION
+        ============================ */
 
         .article-footer-nav {
             display: flex;
@@ -169,23 +219,45 @@
             color: var(--brass);
         }
 
-        /* MOBILE */
+        /* ============================
+           RESPONSIVE DESIGN
+        ============================ */
+
+        @media (max-width: 850px) {
+            .article-container {
+                width: calc(100% - 3rem);
+            }
+        }
 
         @media (max-width: 650px) {
             .article-page {
                 padding: 2.5rem 0 4rem;
             }
 
+            .article-back {
+                margin-bottom: 2.2rem;
+            }
+
             .article-title {
                 font-size: 2.6rem;
             }
 
+            .article-subtitle {
+                font-size: 1rem;
+            }
+
             .article-content {
                 font-size: 1rem;
+                line-height: 1.9;
             }
 
             .article-content .article-lead {
                 font-size: 1.1rem;
+            }
+
+            .article-closing {
+                font-size: 1.05rem;
+                padding: 1.4rem;
             }
 
             .article-footer-nav {
@@ -197,6 +269,11 @@
 </head>
 
 <body>
+
+    <!-- READING PROGRESS -->
+    <div class="reading-progress">
+        <span id="progress-bar"></span>
+    </div>
 
     <!-- NAVIGATION -->
     <header>
@@ -217,7 +294,6 @@
         </nav>
     </header>
 
-
     <!-- ARTICLE -->
     <main class="article-page">
         <div class="wrap article-container">
@@ -225,7 +301,6 @@
             <a href="blog.html" class="article-back">
                 ← Back to all articles
             </a>
-
 
             <!-- ARTICLE HEADER -->
             <header class="article-header">
@@ -253,9 +328,7 @@
 
             </header>
 
-
             <hr class="article-divider">
-
 
             <!-- ARTICLE CONTENT -->
             <article class="article-content">
@@ -304,6 +377,7 @@
                     the fundamentals, and take the next step.
                 </p>
 
+                <!-- CLOSING QUOTE -->
                 <div class="article-closing">
                     <p>
                         <strong>
@@ -316,7 +390,6 @@
 
             </article>
 
-
             <!-- ARTICLE TAGS -->
             <div class="article-tags">
                 <span class="article-tag">Rifle Shooting</span>
@@ -325,7 +398,6 @@
                 <span class="article-tag">Competition</span>
                 <span class="article-tag">Personal Growth</span>
             </div>
-
 
             <!-- ARTICLE NAVIGATION -->
             <div class="article-footer-nav">
@@ -338,7 +410,6 @@
         </div>
     </main>
 
-
     <!-- FOOTER -->
     <footer>
         <div class="wrap">
@@ -347,6 +418,27 @@
             </p>
         </div>
     </footer>
+
+    <!-- READING PROGRESS SCRIPT -->
+    <script>
+        const progressBar = document.getElementById("progress-bar");
+
+        function updateReadingProgress() {
+            const scrollableHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            const progress = scrollableHeight > 0
+                ? (window.scrollY / scrollableHeight) * 100
+                : 0;
+
+            progressBar.style.width = `${Math.min(progress, 100)}%`;
+        }
+
+        window.addEventListener("scroll", updateReadingProgress);
+        window.addEventListener("resize", updateReadingProgress);
+
+        updateReadingProgress();
+    </script>
 
 </body>
 </html>
